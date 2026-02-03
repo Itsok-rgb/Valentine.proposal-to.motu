@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Jaan 💖</title>
+<style>
+  /* Body & Background */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    position: relative;
+  }
+
+  /* Container */
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 60px 20px;
+    backdrop-filter: brightness(0.6);
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+  }
+
+  p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+    animation: fadeIn 3s ease;
+  }
+
+  button {
+    background: white;
+    color: #ff4b7d;
+    border: none;
+    padding: 15px 35px;
+    font-size: 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 20px;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1) rotate(-3deg);
+    background: #ffd1dc;
+  }
+
+  #noBtn {
+    position: relative;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .yes-message {
+    font-size: 1.4em;
+    animation: fadeIn 2s ease;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background-color: red;
+    animation: fall linear forwards;
+    z-index: 9999;
+  }
+
+  /* Heart bursts */
+  .heart-burst {
+    position: fixed;
+    font-size: 24px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: burst 1s ease-out forwards;
+  }
+
+  /* Animations */
+  @keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  @keyframes burst {
+    0% { transform: scale(0) translateY(0); opacity: 1; }
+    100% { transform: scale(2) translateY(-200px); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>To My Pasandida Aurat💖</h1>
+
+  <p>
+    Jaan, you light up my life like no one else.  
+    Every smile, every laugh, every little thing you do makes my heart flutter.  
+    I, Adi, made this little website just for you because my love deserves something special.
+  </p>
+
+  <h1>Will you be my Valentine Baby? 💕</h1>
+
+  <button onclick="sayYes()">Yes 💘</button>
+  <button id="noBtn" onclick="sayNo()">No 💔</button>
+
+  <div id="yesMessage" class="hidden yes-message">
+    <h1>YAYYYY 🥰❤️</h1>
+    <p>
+      Hehe.. I Loveuu uuu toooooo Babyyy
+      You just made me the happiest person alive
+      I can’t wait to keep making memories with you, Jaan 💕
+    </p>
+  </div>
+</div>
+
+<script>
+  // YES button
+  function sayYes() {
+    document.getElementById("yesMessage").classList.remove("hidden");
+    launchConfetti();
+    launchHeartBurst();
+  }
+
+  // NO button moves
+  function sayNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+
+  // Huge confetti explosion
+  function launchConfetti() {
+    for (let i = 0; i < 300; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      const colors = ["#ff4b7d","#ffd1dc","#ffffff","#ff9aa2","#ff6f91","#ffb3c1"];
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+  }
+
+  // Heart burst effect
+  function launchHeartBurst() {
+    for (let i = 0; i < 50; i++) {
+      const heartBurst = document.createElement("div");
+      heartBurst.className = "heart-burst";
+      heartBurst.innerHTML = "💖";
+      heartBurst.style.left = Math.random() * window.innerWidth + "px";
+      heartBurst.style.top = Math.random() * window.innerHeight + "px";
+      heartBurst.style.fontSize = Math.random() * 20 + 20 + "px";
+      document.body.appendChild(heartBurst);
+      setTimeout(() => heartBurst.remove(), 1000);
+    }
+  }
+</script>
+
+</body>
+</html>
